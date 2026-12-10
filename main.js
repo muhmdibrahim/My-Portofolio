@@ -18,17 +18,24 @@ scrollToTopButton.addEventListener("click", () => {
 
 // 2. theme Toggle Button
 const themeToggleButton = document.createElement('button');
-themeToggleButton.textContent = "🌙 Dark";
 themeToggleButton.classList.add('theme-toggle');
 document.body.appendChild(themeToggleButton);
 
+const darkModeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+let storedTheme = null;
+try { storedTheme = localStorage.getItem('theme'); } catch (err) { storedTheme = null; }
+
+function applyTheme(isDark) {
+    document.body.classList.toggle('dark-theme', isDark);
+    themeToggleButton.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+}
+
+applyTheme(storedTheme ? storedTheme === 'dark' : !!(darkModeQuery && darkModeQuery.matches));
+
 themeToggleButton.addEventListener('click', () => {
-    document.body.classList.toggle('dark-theme');
-    if (document.body.classList.contains('dark-theme')) {
-        themeToggleButton.textContent = "☀️ Light";
-    } else {
-        themeToggleButton.textContent = "🌙 Dark";
-    }
+    const isDark = !document.body.classList.contains('dark-theme');
+    applyTheme(isDark);
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (err) {}
 });
 
 /*
