@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/muhammed-ibrahim-cv.pdf", "destination": "/9-muhammed-ibrahim-cv.pdf" }
+  ]
+}
