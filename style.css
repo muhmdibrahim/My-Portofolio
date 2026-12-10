@@ -569,3 +569,31 @@ body {
         padding: 6px 12px;
     }
 }
+
+/* --- narrower phone band: keep the header on one line --- */
+@media (max-width: 641px) {
+    .logo {
+        font-size: 0.95em;
+    }
+    .navigation a {
+        padding-left: 8px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 10px;
+    }
+    .logo {
+        font-size: 1em;
+    }
+    .navigation a {
+        padding-left: 6px;
+        font-size: 1em;
+    }
+    .theme-toggle {
+        right: 10px;
+        padding: 5px 9px;
+    }
+}
