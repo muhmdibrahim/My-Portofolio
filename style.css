@@ -497,3 +497,23 @@ section {
     font-size: 0.95em;
     margin-bottom: 8px;
 }
+
+/* --- Base surface + mobile rendering fixes --- */
+:root {
+    color-scheme: light dark;
+}
+
+body {
+    background-color: #ffffff;
+    color: #1f1f1f;
+}
+
+.main {
+    background-color: #0b1ec9;
+}
+
+@media (max-width: 768px) {
+    .main {
+        background-attachment: scroll;
+    }
+}
