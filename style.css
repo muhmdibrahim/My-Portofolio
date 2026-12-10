@@ -544,3 +544,28 @@ body {
 .btn-primary:hover { color: #fff; background-color: #0b5ed7; border-color: #0a58ca; }
 .ico { font-style: normal; display: inline-block; line-height: 1; }
 .ico svg { width: 1em; height: 1em; vertical-align: -0.125em; }
+
+/* --- phone header fit and floating theme button --- */
+@media (max-width: 641px) {
+    #header {
+        padding: 8px 12px;
+        align-items: center;
+    }
+    .logo {
+        font-size: 1em;
+        white-space: nowrap;
+    }
+    .navigation a {
+        padding-left: 10px;
+        font-size: 0.95em;
+        white-space: nowrap;
+    }
+    .theme-toggle {
+        top: auto;
+        bottom: 92px;
+        right: 14px;
+        margin: 0;
+        font-size: 1em;
+        padding: 6px 12px;
+    }
+}
