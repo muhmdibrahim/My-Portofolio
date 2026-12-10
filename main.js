@@ -21,7 +21,6 @@ const themeToggleButton = document.createElement('button');
 themeToggleButton.classList.add('theme-toggle');
 document.body.appendChild(themeToggleButton);
 
-const darkModeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 let storedTheme = null;
 try { storedTheme = localStorage.getItem('theme'); } catch (err) { storedTheme = null; }
 
@@ -30,7 +29,7 @@ function applyTheme(isDark) {
     themeToggleButton.textContent = isDark ? "☀️ Light" : "🌙 Dark";
 }
 
-applyTheme(storedTheme ? storedTheme === 'dark' : !!(darkModeQuery && darkModeQuery.matches));
+applyTheme(storedTheme === 'dark');
 
 themeToggleButton.addEventListener('click', () => {
     const isDark = !document.body.classList.contains('dark-theme');
