@@ -2,7 +2,7 @@
 // "Download My CV" button always serves the committed file. GitHub's web
 // uploader can prefix a filename with a number, so the newest PDF with "cv"
 // in its name is used instead of a hardcoded name.
-import { copyFileSync, readdirSync, statSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,6 +21,8 @@ const candidates = readdirSync(repoRoot)
 if (candidates.length === 0) {
   console.warn("copy-cv: no CV PDF found in the repository root, skipping");
 } else {
+  // public/ is not tracked by git while it is empty, so create it here.
+  mkdirSync(dirname(target), { recursive: true });
   copyFileSync(join(repoRoot, candidates[0].name), target);
   console.log(`copy-cv: ${candidates[0].name} -> public/muhammed-ibrahim-cv.pdf`);
 }
