@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+db.sqlite3
+
+# Node
+node_modules/
+frontend/dist/
+
+# Generated at build time by frontend/scripts/copy-cv.js
+frontend/public/*.pdf
+
+# OS
+.DS_Store
