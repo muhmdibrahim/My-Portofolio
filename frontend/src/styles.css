@@ -966,10 +966,43 @@ a {
     color: var(--muted);
 }
 
+.site-footer .wrap > * {
+    min-width: 0;
+}
+
 .footer-note {
     font-family: var(--font-mono);
     font-size: 0.74rem;
     letter-spacing: 0.04em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.footer-top {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-top:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+.footer-top svg {
+    width: 14px;
+    height: 14px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1093,6 +1126,26 @@ a {
     .contact-actions .btn {
         flex: 1 1 100%;
         justify-content: center;
+    }
+
+    /* The floating button would sit on top of the cards at this width, so the
+       footer carries an inline one instead. */
+    .to-top {
+        display: none;
+    }
+
+    .site-footer {
+        padding-block: 1.6rem;
+    }
+
+    .site-footer .wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+    }
+
+    .footer-top {
+        display: inline-flex;
     }
 }
 
