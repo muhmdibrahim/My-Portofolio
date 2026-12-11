@@ -1,96 +1,77 @@
-# My-Portofolio
-A simple and responsive portfolio website showcasing projects, skills, and contact information, built with HTML, CSS, JavaScript, and Bootstrap.
+# Muhammed Ibrahim - Portfolio
 
-# Muhammed Ibrahim Portfolio Website
+My personal portfolio, built as a small full stack application instead of a
+static page: a **Django + Django REST Framework** API serves the content, and a
+**React (Vite)** frontend renders it.
 
-This repository contains the source code for my personal portfolio website. The website is designed to showcase my skills, projects, and provide ways to connect with me. It is built using HTML, CSS, Bootstrap and JavaScript.
+Live site: <https://muhammedibrahim.vercel.app/>
 
-## Table of Contents
-
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Setup Instructions](#setup-instructions)
-- [Project Structure](#project-structure)
-- [JavaScript Features](#javascript-features)
-- [Contact Information](#contact-information)
-
-## Features
-
-- **Responsive Design**: Optimized for various screen sizes and devices.
-- **Skills Section**: Displays key skills with icons and descriptions.
-- **Projects Section**: Highlights significant projects with brief descriptions and links for more details.
-- **Contact Section**: Includes contact information such as phone and email with clickable links.
-- **Social Media Links**: Direct links to my LinkedIn, GitHub, Instagram, and YouTube profiles.
-- **Downloadable CV**: Provides an option to download my CV.
-
-## Technologies Used
-
-- **HTML5**: Structure of the website.
-- **CSS3**: Styling, including responsive design.
-- **JavaScript**: Interactive features and functionality.
-- **Font Awesome**: Icons for visual enhancements.
-- **BootStrap**: Framework for responsive design, layout, and pre-built components such as buttons to enhance the user interface
-- **Google Fonts**: Poppins font for a modern look.
-
-## Setup Instructions
-
-1. Clone this repository:
-   ```bash
-  (https://github.com/muhmdibrahim/My-Portofolio.git)
-   ```
-
-2. Navigate to the project directory:
-   ```bash
-   cd portfolio-website
-   ```
-
-3. Open the `index.html` file in your browser to view the website locally.
-
-## Project Structure
+## Structure
 
 ```
-portfolio-website/
-├── index.html        # Main HTML file
-├── style.css         # CSS file for styling
-├── main.js           # JavaScript file for interactivity
-└── README.md         # Documentation
+api/index.py        Vercel entrypoint (loads the Django WSGI app as a Function)
+backend/            Django project: models, serializers, read-only REST API
+frontend/           React + Vite single page app that fetches the API
 ```
 
-## JavaScript Features
+The static `index.html`, `style.css` and `main.js` in the repository root are the
+previous version of the site. They stay until the Django + React build is live on
+the main domain.
 
-### 1. Navigation Scroll Effect
-- Smooth scrolling to sections when navigation links are clicked.
+### Backend
 
-### 2. Dynamic Project Details
-- JavaScript dynamically enhances project descriptions and links.
+- `backend/portfolio/models.py` - `Profile`, `Experience`, `SkillGroup`, `Project`
+- `backend/portfolio/serializers.py` - DRF serializers for those models
+- `backend/portfolio/views.py` - one aggregate endpoint plus read-only viewsets
+- `backend/portfolio/fixtures/seed.json` - the site content
 
-### 3. Interactive Animations
-- Hover effects and transitions for buttons and cards.
+Endpoints:
 
-### Example Code Snippets from `main.js`:
-```javascript
-// theme Toggle Button
-const themeToggleButton = document.createElement('button');
-themeToggleButton.textContent = "🌙 Dark";
-themeToggleButton.classList.add('theme-toggle');
-document.body.appendChild(themeToggleButton);
+| Method | Path | Description |
+| ------ | ---- | ----------- |
+| GET | `/api/site/` | Everything the page needs, in one request |
+| GET | `/api/profile/` | The profile record |
+| GET | `/api/experience/` | Work experience and education |
+| GET | `/api/skills/` | Skill groups |
+| GET | `/api/projects/` | Projects |
 
-themeToggleButton.addEventListener('click', () => {
-    document.body.classList.toggle('dark-theme');
-    if (document.body.classList.contains('dark-theme')) {
-        themeToggleButton.textContent = "☀️ Light";
-    } else {
-        themeToggleButton.textContent = "🌙 Dark";
-    }
-});
+The API is read-only and needs no authentication.
+
+### Frontend
+
+- `frontend/src/App.jsx` - page layout, theme toggle, scroll-to-top button
+- `frontend/src/sections/` - `Experience`, `Skills` and `Projects` components
+- `frontend/src/api.js` - fetches `/api/site/`
+- `frontend/src/icons.jsx` - inline SVG icons
+- `frontend/scripts/copy-cv.js` - copies the CV PDF from the repository root
+  into the build so the download button always serves the committed file
+
+## Running locally
+
+Backend (Python 3.12):
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python backend/manage.py migrate
+python backend/manage.py loaddata seed
+python backend/manage.py runserver
 ```
 
-## Contact Information
+Frontend (Node 20+):
 
-- **Phone**: +20 101 393 7518
-- **Email**: [mibrahimmanagement@gmail.com](mailto:mibrahimmanagement@gmail.com)
-- **LinkedIn**: [linkedin.com/in/hemaa-ai](https://www.linkedin.com/in/hemaa-ai/)
-- **GitHub**: [github.com/muhmdibrahim](https://github.com/muhmdibrahim)
+```bash
+cd frontend
+npm install
+npm run dev      # http://localhost:5173, proxies /api to the Django server
+npm run build    # production build in frontend/dist
+```
 
----
-Feel free to explore the code and suggest improvements or report issues. Contributions are always welcome!
+## Deployment
+
+Both parts deploy from this one repository to a single Vercel project:
+`npm --prefix frontend run build` produces the static React build, and
+`api/index.py` runs the Django app as a Python Function behind `/api/*`
+(configured in `vercel.json`). Because a Function's filesystem is read-only
+apart from `/tmp`, the SQLite database is created and seeded from
+`backend/portfolio/fixtures/seed.json` on the first request of each instance.

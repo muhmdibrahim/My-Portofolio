@@ -1,0 +1,166 @@
+[
+  {
+    "model": "portfolio.profile",
+    "pk": 1,
+    "fields": {
+      "name": "Muhammed Ibrahim",
+      "headline": "Software Engineer, Python & Django",
+      "summary": "I build and maintain Python and Django web applications, work with MySQL and PostgreSQL, and deploy on Linux servers. Currently a Full Stack Developer at PoultrySync, based in Cairo, Egypt.",
+      "location": "Cairo, Egypt",
+      "email": "mibrahimmanagement@gmail.com",
+      "phone": "+20 101 393 7518",
+      "github_url": "https://github.com/muhmdibrahim",
+      "linkedin_url": "https://www.linkedin.com/in/hemaa-ai/",
+      "facebook_url": "https://www.facebook.com/muhammed.ibrahim.557301/",
+      "youtube_url": "https://www.youtube.com/@hemaa_ai",
+      "cv_path": "muhammed-ibrahim-cv.pdf"
+    }
+  },
+  {
+    "model": "portfolio.experience",
+    "pk": 1,
+    "fields": {
+      "role": "Full Stack Developer",
+      "company": "PoultrySync",
+      "place": "Hybrid",
+      "period": "Sep 2025 - Present",
+      "description": "Develop, test and maintain Python/Django applications on a production platform serving 1,000+ users.",
+      "icon": "briefcase",
+      "position": 1
+    }
+  },
+  {
+    "model": "portfolio.experience",
+    "pk": 2,
+    "fields": {
+      "role": "Coding Instructor",
+      "company": "iSchool",
+      "place": "Remote",
+      "period": "Jan 2024 - Sep 2025",
+      "description": "Delivered 25+ weekly sessions in Python and web development (HTML, CSS, JavaScript) for groups of students.",
+      "icon": "video",
+      "position": 2
+    }
+  },
+  {
+    "model": "portfolio.experience",
+    "pk": 3,
+    "fields": {
+      "role": "BSc Computer and Information Sciences",
+      "company": "Ain Shams University, Cairo",
+      "place": "",
+      "period": "2024",
+      "description": "Scientific Computing.",
+      "icon": "mortarboard",
+      "position": 3
+    }
+  },
+  {
+    "model": "portfolio.skillgroup",
+    "pk": 1,
+    "fields": {
+      "title": "Web Development",
+      "icon": "code",
+      "position": 1,
+      "detail": "Backend: Django, Django REST Framework and Flask. Frontend: HTML5, CSS, Bootstrap, JavaScript and TypeScript."
+    }
+  },
+  {
+    "model": "portfolio.skillgroup",
+    "pk": 2,
+    "fields": {
+      "title": "Programming Languages",
+      "icon": "display",
+      "position": 2,
+      "detail": "Python, JavaScript, TypeScript, SQL and C++."
+    }
+  },
+  {
+    "model": "portfolio.skillgroup",
+    "pk": 3,
+    "fields": {
+      "title": "Data Analysis & Visualization",
+      "icon": "graph",
+      "position": 3,
+      "detail": "Data mining, visualization and machine learning with pandas, NumPy and scikit-learn. Familiar with Power BI."
+    }
+  },
+  {
+    "model": "portfolio.skillgroup",
+    "pk": 4,
+    "fields": {
+      "title": "Artificial Intelligence",
+      "icon": "robot",
+      "position": 4,
+      "detail": "Computer vision and natural language processing with scikit-learn, TensorFlow and YOLOv8, built for my graduation project Cardio-Guard."
+    }
+  },
+  {
+    "model": "portfolio.skillgroup",
+    "pk": 5,
+    "fields": {
+      "title": "Database Management",
+      "icon": "database",
+      "position": 5,
+      "detail": "MySQL and PostgreSQL: schema design, migrations and query optimization, including datasets of 10,000+ records."
+    }
+  },
+  {
+    "model": "portfolio.skillgroup",
+    "pk": 6,
+    "fields": {
+      "title": "UI/UX Design",
+      "icon": "pen",
+      "position": 6,
+      "detail": "Interface design in Figma, from wireframes to responsive layouts."
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 1,
+    "fields": {
+      "title": "Cardio Guard",
+      "category": "Heart Diseases Detector & Advisor",
+      "url": "https://github.com/muhmdibrahim/Cardio-Guard",
+      "icon": "heart",
+      "position": 1,
+      "description": "Predicts heart disease risk from patient health data and from selected symptoms, classifies food and drink photos, and answers heart-health questions through a chatbot.\nTrained 10 machine learning and deep learning models, reaching 98% prediction accuracy.\n15+ interactive pages and 20+ Flask API endpoints, with user accounts and admin moderation."
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 2,
+    "fields": {
+      "title": "Ordering System",
+      "category": "Ordering System using Django",
+      "url": "https://github.com/muhmdibrahim/Ordering-System",
+      "icon": "cart",
+      "position": 2,
+      "description": "A bilingual (English/Arabic) Django platform where each company manages its own products and orders.\nRole-based access for operators and admins, stock-aware order creation, soft deletion and company-specific product access.\nCustomized admin panel with bulk actions and CSV export of orders."
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 3,
+    "fields": {
+      "title": "Kader Local System",
+      "category": "Kader Local System, Flask & SQLite",
+      "url": "https://github.com/muhmdibrahim/Kader-Local-System",
+      "icon": "videoLaptop",
+      "position": 3,
+      "description": "A lightweight Flask desktop web app to manage students, courses, lessons, groups and attendance.\nWeekly lesson tracking, attendance filtering by student, course or date, and group-based organization.\nRuns fully offline with Flask, SQLite, HTML/CSS and JavaScript."
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 4,
+    "fields": {
+      "title": "Laptop Management System",
+      "category": "Laptop Shop Management System",
+      "url": "https://github.com/muhmdibrahim/Laptop-Management-System",
+      "icon": "laptop",
+      "position": 4,
+      "description": "A desktop application for a laptop retail shop: inventory, sales, customers, employees and financial reports.\nBuilt with Flask and SQLite, packaged as a Windows desktop app with PyInstaller."
+    }
+  }
+]
