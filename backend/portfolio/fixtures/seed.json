@@ -13,7 +13,8 @@
       "linkedin_url": "https://www.linkedin.com/in/hemaa-ai/",
       "facebook_url": "https://www.facebook.com/muhammed.ibrahim.557301/",
       "youtube_url": "https://www.youtube.com/@hemaa_ai",
-      "cv_path": "muhammed-ibrahim-cv.pdf"
+      "cv_path": "muhammed-ibrahim-cv.pdf",
+      "stack": "Python, Django, Django REST Framework, Flask, React, JavaScript, TypeScript, MySQL, PostgreSQL, SQLite, Linux, HTML, CSS, Bootstrap, pandas, NumPy, scikit-learn, TensorFlow, YOLOv8, Figma, Power BI"
     }
   },
   {
@@ -124,7 +125,8 @@
       "url": "https://github.com/muhmdibrahim/Cardio-Guard",
       "icon": "heart",
       "position": 1,
-      "description": "Predicts heart disease risk from patient health data and from selected symptoms, classifies food and drink photos, and answers heart-health questions through a chatbot.\nTrained 10 machine learning and deep learning models, reaching 98% prediction accuracy.\n15+ interactive pages and 20+ Flask API endpoints, with user accounts and admin moderation."
+      "description": "Predicts heart disease risk from patient health data and from selected symptoms, classifies food and drink photos, and answers heart-health questions through a chatbot.\nTrained 10 machine learning and deep learning models, reaching 98% prediction accuracy.\n15+ interactive pages and 20+ Flask API endpoints, with user accounts and admin moderation.",
+      "tags": "Flask, Machine Learning, TensorFlow, YOLOv8, Computer Vision"
     }
   },
   {
@@ -136,7 +138,8 @@
       "url": "https://github.com/muhmdibrahim/Ordering-System",
       "icon": "cart",
       "position": 2,
-      "description": "A bilingual (English/Arabic) Django platform where each company manages its own products and orders.\nRole-based access for operators and admins, stock-aware order creation, soft deletion and company-specific product access.\nCustomized admin panel with bulk actions and CSV export of orders."
+      "description": "A bilingual (English/Arabic) Django platform where each company manages its own products and orders.\nRole-based access for operators and admins, stock-aware order creation, soft deletion and company-specific product access.\nCustomized admin panel with bulk actions and CSV export of orders.",
+      "tags": "Django, Python, i18n, CSV export"
     }
   },
   {
@@ -148,7 +151,8 @@
       "url": "https://github.com/muhmdibrahim/Kader-Local-System",
       "icon": "videoLaptop",
       "position": 3,
-      "description": "A lightweight Flask desktop web app to manage students, courses, lessons, groups and attendance.\nWeekly lesson tracking, attendance filtering by student, course or date, and group-based organization.\nRuns fully offline with Flask, SQLite, HTML/CSS and JavaScript."
+      "description": "A lightweight Flask desktop web app to manage students, courses, lessons, groups and attendance.\nWeekly lesson tracking, attendance filtering by student, course or date, and group-based organization.\nRuns fully offline with Flask, SQLite, HTML/CSS and JavaScript.",
+      "tags": "Flask, SQLite, JavaScript"
     }
   },
   {
@@ -160,7 +164,8 @@
       "url": "https://github.com/muhmdibrahim/Laptop-Management-System",
       "icon": "laptop",
       "position": 4,
-      "description": "A desktop application for a laptop retail shop: inventory, sales, customers, employees and financial reports.\nBuilt with Flask and SQLite, packaged as a Windows desktop app with PyInstaller."
+      "description": "A desktop application for a laptop retail shop: inventory, sales, customers, employees and financial reports.\nBuilt with Flask and SQLite, packaged as a Windows desktop app with PyInstaller.",
+      "tags": "Flask, SQLite, PyInstaller"
     }
   }
 ]
