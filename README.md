@@ -39,10 +39,11 @@ The API is read-only and needs no authentication.
 
 ### Frontend
 
-- `frontend/src/App.jsx` - page layout, theme toggle, scroll-to-top button
+- `frontend/src/App.jsx` - page layout, hero, theme toggle, contact section
 - `frontend/src/sections/` - `Experience`, `Skills` and `Projects` components
 - `frontend/src/api.js` - fetches `/api/site/`
 - `frontend/src/icons.jsx` - inline SVG icons
+- `frontend/src/useReveal.js` - scroll reveal animation hook
 - `frontend/scripts/copy-cv.js` - copies the CV PDF from the repository root
   into the build so the download button always serves the committed file
 

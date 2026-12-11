@@ -18,6 +18,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             "facebook_url",
             "youtube_url",
             "cv_path",
+            "stack",
         ]
 
 
@@ -36,4 +37,4 @@ class SkillGroupSerializer(serializers.ModelSerializer):
 class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
-        fields = ["id", "title", "category", "description", "url", "icon"]
+        fields = ["id", "title", "category", "description", "url", "tags", "icon"]

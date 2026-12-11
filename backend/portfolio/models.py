@@ -15,6 +15,7 @@ class Profile(models.Model):
     facebook_url = models.URLField(blank=True)
     youtube_url = models.URLField(blank=True)
     cv_path = models.CharField(max_length=200, default="muhammed-ibrahim-cv.pdf")
+    stack = models.TextField(blank=True, help_text="Comma separated list of technologies")
 
     class Meta:
         verbose_name_plural = "profile"
@@ -57,6 +58,7 @@ class Project(models.Model):
     category = models.CharField(max_length=160)
     description = models.TextField()
     url = models.URLField()
+    tags = models.CharField(max_length=200, blank=True)
     icon = models.CharField(max_length=40, default="code")
     position = models.PositiveIntegerField(default=0)
 

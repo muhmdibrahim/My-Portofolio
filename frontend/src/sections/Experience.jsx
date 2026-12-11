@@ -1,26 +1,29 @@
-import { Icon } from "../icons.jsx";
-
 export function Experience({ items }) {
   return (
-    <section className="cards experience" id="experience">
-      <h2 className="title">Experience</h2>
-      <div className="content">
-        {items.map((item) => (
-          <div className="card" key={item.id}>
-            <div className="icon">
-              <i className="ico">
-                <Icon name={item.icon} />
-              </i>
-            </div>
-            <div className="info">
-              <h3>{item.role}</h3>
-              <p className="exp-meta">
-                {[item.company, item.place, item.period].filter(Boolean).join(" · ")}
+    <section className="section" id="experience">
+      <div className="wrap">
+        <div className="section-head" data-reveal>
+          <span className="eyebrow">01 / Experience</span>
+          <h2 className="section-title">Experience &amp; education</h2>
+        </div>
+
+        <ol className="timeline">
+          {items.map((item, index) => (
+            <li
+              className="tl-item"
+              key={item.id}
+              data-reveal
+              style={{ transitionDelay: `${index * 70}ms` }}
+            >
+              <span className="tl-when">{item.period}</span>
+              <h3 className="tl-role">{item.role}</h3>
+              <p className="tl-where">
+                {[item.company, item.place].filter(Boolean).join(" · ")}
               </p>
-              <p>{item.description}</p>
-            </div>
-          </div>
-        ))}
+              <p className="tl-text">{item.description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
