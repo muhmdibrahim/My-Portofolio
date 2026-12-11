@@ -356,6 +356,15 @@ export default function App() {
             © {new Date().getFullYear()} {profile.name}
           </span>
           <span className="footer-note">React frontend · Django REST Framework API</span>
+          <button
+            type="button"
+            className="footer-top"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Back to top"
+          >
+            Back to top
+            <Icon name="arrowUp" />
+          </button>
         </div>
       </footer>
 
